@@ -129,21 +129,22 @@ Last-access labels use Chrome's `lastAccessed` timestamp, not publication dates 
 
 Tab management works without the helper. To enable metrics:
 
-1. Copy the extension ID from `chrome://extensions`.
-2. Run from the repository folder, replacing `YOUR_EXTENSION_ID`:
-   ```sh
-   python3 native/install.py YOUR_EXTENSION_ID
-   ```
-3. Reload the extension and open a new tab.
+From the repository folder, run `python3 native/install.py` for the Chrome Web Store version. Then open a new tab or click refresh.
 
-The helper uses Native Messaging and permits only the extension ID supplied during installation. It reads local Chrome process statistics; it does not accept arbitrary commands or upload measurements.
+For an unpacked build, pass its ID from `chrome://extensions`. Explicit IDs replace the allowlist. To support both builds, run:
+
+```sh
+python3 native/install.py acbkebfcgboidgifghjkgiahhjicgfan YOUR_UNPACKED_ID
+```
+
+The helper uses Native Messaging and only permits the listed IDs. It reads local Chrome process statistics without uploading measurements or accepting arbitrary commands.
 
 - **Memory:** total resident memory (RSS) across Google Chrome processes. Shared pages may be counted more than once.
 The helper also measures CPU, but the dashboard displays memory only.
 - **Scope:** all local Google Chrome windows, profiles, and helper processes.
 - **Refresh:** on each new-tab page load, on manual refresh, and every five minutes while the page is visible. Returning to a page refreshes it if at least five minutes have elapsed since its last attempt. Other activity and retained caches mean closing a tab does not guarantee memory usage will fall.
 
-A disconnected monitor shows dashes. Check that the helper was installed with the current extension ID, then reload the extension. Other platforms do not currently have a metrics helper.
+If access is denied after switching builds, rerun the installer for the current extension ID. The card shows connection errors and links here for setup. Only macOS is supported.
 
 To uninstall the helper, remove its files from `~/Library/Application Support/TabMatrixMetrics` and its registration file at `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.tabmatrix.metrics.json`.
 
@@ -268,6 +269,10 @@ The sidebar brand reads ChromeTabX above Tab Manager in both interface languages
 ## 1.7.14
 
 Web preview uses a nonblocking header loading indicator. Hover delay is 150 ms and the iframe starts before live tab metadata finishes loading. Preview stays open across card rerenders and pointer exits; close it with ×, Escape, an outside click, or scroll. Re-entering the same preview keeps the iframe rather than loading it again. Site response times and embedding restrictions still apply.
+
+## 1.8.1
+
+Fix memory monitoring setup for the store build and show helper connection errors.
 
 ## 1.8.0
 

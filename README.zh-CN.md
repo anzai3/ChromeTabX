@@ -125,21 +125,22 @@ flowchart TD
 
 不安装辅助程序也能正常管理标签。启用监控：
 
-1. 从 `chrome://extensions` 复制扩展 ID。
-2. 在仓库目录运行以下命令，将 `YOUR_EXTENSION_ID` 替换为实际 ID：
-   ```sh
-   python3 native/install.py YOUR_EXTENSION_ID
-   ```
-3. 重新加载扩展并打开新标签页。
+商店版在仓库目录运行 `python3 native/install.py`，然后打开新标签页或点击刷新。
 
-辅助程序使用 Native Messaging，仅允许安装时指定的扩展 ID 连接。它读取本机 Chrome 进程统计，不接受任意命令，也不上传数据。
+本地版请传入从 `chrome://extensions` 复制的 ID。显式传入的 ID 列表会替换原授权列表。要同时使用两个版本，请替换下方的 YOUR_UNPACKED_ID 后运行：
+
+```sh
+python3 native/install.py acbkebfcgboidgifghjkgiahhjicgfan YOUR_UNPACKED_ID
+```
+
+辅助程序使用 Native Messaging，仅允许列表中的扩展 ID 连接。它读取本机 Chrome 进程统计，不接受任意命令，也不上传数据。
 
 - **内存**：所有 Google Chrome 进程的常驻内存 RSS 合计，共享内存可能重复计算。
 辅助程序也会采集 CPU，但界面仅显示内存。
 - **范围**：本机所有 Google Chrome 窗口、用户配置及辅助进程，不局限于某个窗口。
 - **刷新**：每次打开新标签页立即更新，支持手动刷新；当前可见页面每五分钟自动更新。返回页面时，如果距离上次请求已满五分钟则补充刷新。其他页面活动和缓存保留会影响数据，关闭标签不保证数值下降。
 
-未连接时显示破折号。请检查安装使用的扩展 ID 是否正确，再重新加载扩展。目前其他操作系统没有对应采集程序。
+切换版本后若提示未授权，请按当前扩展 ID 重新安装辅助程序。卡片会显示连接错误及设置入口。目前仅支持 macOS。
 
 卸载辅助程序时，删除 `~/Library/Application Support/TabMatrixMetrics` 中的本功能文件，以及注册文件 `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.tabmatrix.metrics.json`。
 
@@ -268,6 +269,10 @@ python3 -m http.server 8765
 ## 1.7.14
 
 网页预览加载提示移至顶部，不遮挡内容；悬停等待缩短至 150ms，立即发起网页加载。列表刷新、鼠标移出不再自动关闭，同一预览重复悬停不重新加载。可用关闭按钮、Esc、点击外部或滚动关闭。实际加载速度仍取决于网站及其嵌入限制。
+
+## 1.8.1
+
+修复商店版内存监控的安装配置，增加辅助程序连接错误提示。
 
 ## 1.8.0
 

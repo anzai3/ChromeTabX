@@ -16,10 +16,19 @@ export async function updateMetrics({initial = false} = {}) {
   const data=await chrome.runtime.sendNativeMessage('com.tabmatrix.metrics',{command:'metrics'});
   if(!data?.ok || !Number.isFinite(data.memoryBytes))throw Error('采集失败');
   $('chrome-memory').textContent=(data.memoryBytes/1024**3).toFixed(2)+' GB';
-  $('chrome-memory').removeAttribute('title');
+  $('chrome-memory').classList.remove('unavailable');
+  $('metrics-help').hidden=true;
  } catch(error) {
-  $('chrome-memory').textContent='—';
-  $('chrome-memory').title=!extensionPage?'预览模式 · 无实时数据':!live?'请重新加载扩展以启用本机通信':'本机采集未连接';
+  const message=error?.message || '';
+  let status='本机采集未连接';
+  if(!extensionPage)status='预览模式 · 无实时数据';
+  else if(!live)status='请重新加载扩展以启用本机通信';
+  else if(/forbidden|not allowed/i.test(message))status='辅助程序未授权此扩展';
+  else if(/host not found/i.test(message))status='未找到辅助程序';
+  else if(message==='采集失败')status=message;
+  $('chrome-memory').textContent=status;
+  $('chrome-memory').classList.add('unavailable');
+  $('metrics-help').hidden=!extensionPage || !live;
  } finally {
   busy=false;
   $('refresh-metrics').disabled=false;

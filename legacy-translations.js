@@ -3,7 +3,7 @@ export const translations = {
  '关闭':'Close',
  '换个关键词试试。':'Try another keyword.',
  '设置':'Settings','关闭设置':'Close settings',
- '标签管家':'Tab Manager','Tab Matrix · 标签矩阵':'Tab Matrix','Chrome 资源占用':'Chrome resource usage','Chrome 占用':'Chrome usage','刷新资源占用':'Refresh resource usage','内存':'Memory','正在连接…':'Connecting…','指标说明与连接':'Metrics & connection',
+ '标签管家':'Tab Manager','Tab Matrix · 标签矩阵':'Tab Matrix','Chrome 资源占用':'Chrome resource usage','Chrome 占用':'Chrome usage','刷新资源占用':'Refresh resource usage','内存':'Memory','辅助程序未授权此扩展':'Helper access denied','未找到辅助程序':'Helper not found','设置 macOS 辅助程序':'Set up macOS helper','正在连接…':'Connecting…','指标说明与连接':'Metrics & connection',
  '统计本机所有 Google Chrome 窗口及辅助进程。内存为 RSS 合计（共享页可能重复计算）；CPU 为 1 秒采样，单核 100%，多核可超过 100%。':'Includes all local Google Chrome windows and helper processes. Memory is total RSS (shared pages may be counted more than once). CPU is sampled over one second; 100% equals one core.',
  '每 10 秒刷新，关闭标签后重新采样。数值变化也受其他页面影响，不等同于单个标签释放量。':'Refreshes every 10 seconds and after closing tabs. Changes include activity from other pages and do not measure memory freed by a single tab.',
  '未连接时，请按项目 README 安装 macOS 本机采集程序，并重新加载扩展。':'If disconnected, install the macOS helper as described in the README, then reload the extension.',
